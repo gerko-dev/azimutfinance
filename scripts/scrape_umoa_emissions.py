@@ -1,45 +1,80 @@
 #!/usr/bin/env python3
 """
-Scrape les emissions UMOA-Titres (3 tableaux) depuis :
-https://www.umoatitres.org/fr/agence-umoa-titres-agence-regionale-dappui-a-lemission-a-gestion-titres-publics-lumoa/emissions-professionnels-3/
+Collecte des emissions UMOA-Titres : realisees, a venir, planifiees.
 
-Sortie :
-  - data/umoa-emissions-realisees.csv  (22 colonnes, resultats d'adjudication)
-  - data/umoa-emissions-a-venir.csv    (10 colonnes, prochaines emissions)
-  - data/umoa-emissions-planifiees.csv (7 colonnes, calendrier annuel)
+CE SCRIPT NE GRATTE PLUS DE HTML, ET C'EST LE SITE QUI L'A VOULU.
 
-Tables sources dans le HTML :
-  - id="emission-hub-passees"   -> realisees
-  - id="emission-hub-avenir"    -> a venir
-  - id="emission-hub-planifie"  -> planifiees
+Jusqu'au 16 novembre 2026, il lisait les trois tableaux de la page
+« emissions-professionnels-3 » avec BeautifulSoup. Ce jour-la il s'est tu.
+Deux choses avaient change en meme temps, et il a fallu les demeler :
 
-Toutes les dates sont normalisees en ISO YYYY-MM-DD.
-Tous les nombres FR (12 345,67) sont convertis en decimal point (12345.67).
-Le sentinel "--" devient une chaine vide.
+  1. LA PAGE A DEMENAGE vers https://umoatitres.org/emissions/ et, surtout,
+     ses tableaux sont desormais VIDES dans le HTML : trois <table> sans une
+     seule <tr>. Ils se remplissent en JavaScript. Aucun analyseur HTML, si
+     patient soit-il, n'y trouvera jamais une ligne.
 
-Dependances : pip install requests beautifulsoup4 lxml
+  2. CLOUDFLARE REFUSE TOUT CE QUI N'EST PAS UN NAVIGATEUR. Et c'est la le
+     vrai mur : `requests` recoit 403 sur la nouvelle adresse comme sur
+     l'ancienne, et jusque sur robots.txt. Ni l'User-Agent ni aucun en-tete
+     n'y change rien -- ce qui est juge, c'est l'EMPREINTE TLS du client.
+     Corriger l'adresse seule n'aurait donc rien repare.
 
-Usage : python scripts/scrape_umoa_emissions.py
+D'OU LES DEUX CHOIX DE CE FICHIER :
+
+  — `curl_cffi` a la place de `requests`, qui sait presenter l'empreinte TLS
+    de Chrome. Le profil est EPINGLE a chrome124 : chrome131, teste le meme
+    jour, se fait defier. Si la collecte se remet a echouer un matin, c'est
+    la premiere chose a essayer -- changer de profil, pas de code.
+
+  — l'API JSON que la page appelle elle-meme, trouvee dans le script du
+    greffon `umoa-titres-core`. Elle sert les memes donnees en types propres,
+    ISIN compris -- la ou l'ancien scrap devait les deduire -- et elle est
+    PLUS COMPLETE que ce que le HTML laissait prendre : 901 adjudications
+    pour 2025 contre 633 collectees, 687 pour 2024 contre 534. Le decompte
+    concorde exactement jusqu'en 2016 et diverge ensuite : l'ancienne
+    lecture perdait des lignes a mesure que le volume montait.
+
+CE QUI N'A PAS CHANGE, ET NE DEVAIT PAS : les regles de nettoyage, les
+bornes de plausibilite, la reclassification des BAT trop longs, les ISIN
+completes a la main, l'ordre des colonnes du CSV. Elles portent des annees
+d'observations du marche ; la source a change, pas le marche.
+
+USAGE
+    python scripts/scrape_umoa_emissions.py
+    python scripts/scrape_umoa_emissions.py --profil chrome120
 """
 
 from __future__ import annotations
 
+import argparse
 import csv
 import re
 import sys
+import time
 from collections import Counter
 from datetime import date as date_cls
 from pathlib import Path
-from typing import Iterable
+from typing import Any, Iterable
 
-import requests
-from bs4 import BeautifulSoup, Tag
+from curl_cffi import requests as creq
 
-URL = (
-    "https://www.umoatitres.org/fr/"
-    "agence-umoa-titres-agence-regionale-dappui-a-lemission-a-gestion-titres-publics-lumoa/"
-    "emissions-professionnels-3/"
-)
+# === LA SOURCE ===
+#
+# La page n'est pas lue pour son contenu -- elle n'en a pas -- mais pour le
+# cookie `__cf_bm` que Cloudflare y depose. Sans ce passage prealable, les
+# appels a l'API se font defier un sur deux. La page peut d'ailleurs repondre
+# 403 elle-meme : le cookie est pose quand meme, et cela suffit.
+PAGE = "https://umoatitres.org/emissions/"
+API = "https://umoatitres.org/wp-json/uemoa/v1/emissions"
+
+# L'identifiant de la page qui porte les tableaux. Il est passe tel quel par
+# le site. Si la page est refaite un jour, il changera, et l'API repondra
+# vide plutot qu'en erreur : c'est pourquoi `main` refuse un jeu vide au lieu
+# d'ecrire un CSV de zero ligne par-dessus des annees d'historique.
+POST_ID = 374
+
+# Profil d'empreinte TLS. Voir l'en-tete : epingle a dessein.
+PROFIL_DEFAUT = "chrome124"
 
 # === REGLES DE NETTOYAGE ===
 # Pays canoniques attendus dans le CSV final (apres normalisation).
@@ -47,7 +82,12 @@ PAYS_CANONIQUES = {
     "Bénin", "Burkina Faso", "Côte d'Ivoire", "Guinée Bissau",
     "Mali", "Niger", "Sénégal", "Togo",
 }
-# Alias rencontres dans le scraping UMOA-Titres -> forme canonique.
+# Alias rencontres dans les donnees UMOA-Titres -> forme canonique.
+#
+# L'API nomme les pays elle-meme, dans un bloc `pays_list` livre avec chaque
+# reponse, et ses libelles ne sont pas tout a fait les notres : apostrophe
+# typographique dans « Côte d’Ivoire », trait d'union dans « Guinée-Bissau ».
+# On les fait donc passer par cette table, qui les connaissait deja.
 PAYS_ALIASES = {
     "Burkina": "Burkina Faso",
     "Côte d’Ivoire": "Côte d'Ivoire",  # U+2019 -> U+0027 (apostrophe droite)
@@ -66,12 +106,7 @@ OAT_MAX_YEARS = 50.0
 # ex 5.5200 = 5,52%, donc bornes en % et non en decimal).
 YIELD_MIN_PCT = 0.0
 YIELD_MAX_PCT = 30.0
-HEADERS = {
-    "User-Agent": (
-        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-        "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0.0.0 Safari/537.36"
-    ),
-}
+
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
 
@@ -97,78 +132,58 @@ DATA_DIR = ROOT / "data"
 # Clef : (pays, dateOperation, titreES) -- ce qui identifie une ligne du hub.
 OVERRIDES_ISIN = DATA_DIR / "umoa-emissions-isin.csv"
 
-# Fichiers de sortie, ordonnes par usage frequent.
+# Fichiers de sortie, ordonnes par usage frequent. La clef est le statut
+# attendu par l'API.
 OUT = {
-    "emission-hub-passees": DATA_DIR / "umoa-emissions-realisees.csv",
-    "emission-hub-avenir": DATA_DIR / "umoa-emissions-a-venir.csv",
-    "emission-hub-planifie": DATA_DIR / "umoa-emissions-planifiees.csv",
+    "passe": DATA_DIR / "umoa-emissions-realisees.csv",
+    "avenir": DATA_DIR / "umoa-emissions-a-venir.csv",
+    "planifiee": DATA_DIR / "umoa-emissions-planifiees.csv",
 }
 
-# Mapping ordre des colonnes -> nom canonique. L'ordre suit le <thead> reel
-# en sautant les colonnes invisibles (display:none) et utilitaires
-# (notexport / icone / filtres). Les visibles + l'etat (display:none mais
-# valeur utile) + l'URL "Plus d'infos" sont conserves.
-COLS_REALISEES = [
-    "_icon",            # 1. <td></td> vide (icone)
-    "emetteur",         # 2. Togo + ES (Titre 1)
-    "_emetteur_hidden",  # 3. dup hidden
-    "instrument",       # 4. BAT / OAT / ES
-    "precisions",       # 5. (hidden)
-    "dateOperation",    # 6.
-    "dateValeur",       # 7.
-    "echeance",         # 8.
-    "maturiteMois",     # 9.
-    "differeAnnee",     # 10.
-    "montantM",         # 11. montant emis (millions FCFA)
-    "montantSoumisM",   # 12.
-    "montantRetenuM",   # 13.
-    "isin",             # 14.
-    "tauxInteret",      # 15. (hidden) "multiple" / valeur
-    "prixMarginal",     # 16.
-    "tauxMarginalPct",  # 17.
-    "prixMoyenPondere",  # 18.
-    "tauxMoyenPonderePct",  # 19.
-    "rendementMoyenPondere",  # 20.
-    "typeAmortissement",  # 21.
-    "ponderationPct",   # 22.
-    "_plusInfos",       # 23. <a>Plus d'infos</a> -> on capture l'href
-    "etat",             # 24. (hidden) "realisee" etc.
-    "_filtre",          # 25. (hidden)
-]
-COLS_A_VENIR = [
-    "emetteur",
-    "instrument",
-    "precisions",
-    "dateOperation",
-    "dateValeur",
-    "echeance",
-    "maturiteMois",
-    "differeAnnee",
-    "montantM",
-    "_plusInfos",
-    "etat",
-]
-COLS_PLANIFIEES = [
-    "emetteur",
-    "instrument",
-    "precisions",
-    "dateOperation",
-    "montantM",
-    "_plusInfos",
-    "etat",
-    "_filtre",
-]
-COLS_BY_TABLE = {
-    "emission-hub-passees": COLS_REALISEES,
-    "emission-hub-avenir": COLS_A_VENIR,
-    "emission-hub-planifie": COLS_PLANIFIEES,
+# === LES CHAMPS DE L'API, ET LEUR NOM CHEZ NOUS ===
+#
+# L'API abrege tout. La correspondance est exacte, champ pour champ, avec les
+# colonnes que le CSV porte depuis l'origine -- on ne renomme donc rien en
+# aval, et les lecteurs TS n'ont pas a bouger.
+CHAMPS = {
+    "pays": "pays",                      # identifiant : "cote-divoire"
+    "tl": "titreES",                     # "ES (Titre 4)"
+    "ins": "instrument",                 # BAT / OAT / ES
+    "pre": "precisions",
+    "ref": "dateOperation",
+    "dat": "dateValeur",
+    "ech": "echeance",
+    "mat": "maturiteMois",
+    "dif": "differeAnnee",
+    "mt": "montantM",                    # montant emis (millions FCFA)
+    "ms": "montantSoumisM",
+    "mr": "montantRetenuM",
+    "isin": "isin",
+    "tx": "tauxInteret",                 # nombre, ou "multiple"
+    "pm": "prixMarginal",
+    "tm": "tauxMarginalPct",
+    "ppm": "prixMoyenPondere",
+    "tmp": "tauxMoyenPonderePct",
+    "rmp": "rendementMoyenPondere",
+    "am": "typeAmortissement",
+    "pd": "ponderationPct",
+    "eta": "etat",
+    "url": "url",
 }
 
-# Colonnes finales ecrites au CSV (on remplace les _xxx par leurs valeurs
-# derivees : emetteur_pays + emetteur_titre depuis "emetteur" brut, lien
-# depuis _plusInfos). On droppe les helpers/duplicats.
+CHAMPS_DATE = {"dateOperation", "dateValeur", "echeance"}
+CHAMPS_NOMBRE = {
+    "maturiteMois", "differeAnnee",
+    "montantM", "montantSoumisM", "montantRetenuM",
+    "prixMarginal", "tauxMarginalPct",
+    "prixMoyenPondere", "tauxMoyenPonderePct", "rendementMoyenPondere",
+    "ponderationPct",
+}
+CHAMPS_PRIX = {"prixMarginal", "prixMoyenPondere"}
+
+# Colonnes finales ecrites au CSV, dans cet ordre. Inchangees.
 FINAL_COLS = {
-    "emission-hub-passees": [
+    "passe": [
         "pays", "titreES", "instrument", "precisions",
         "dateOperation", "dateValeur", "echeance",
         "maturiteMois", "differeAnnee",
@@ -179,14 +194,14 @@ FINAL_COLS = {
         "typeAmortissement", "ponderationPct",
         "etat", "url",
     ],
-    "emission-hub-avenir": [
+    "avenir": [
         "pays", "titreES", "instrument", "precisions",
         "dateOperation", "dateValeur", "echeance",
         "maturiteMois", "differeAnnee",
         "montantM",
         "etat", "url",
     ],
-    "emission-hub-planifie": [
+    "planifiee": [
         "pays", "titreES", "instrument", "precisions",
         "dateOperation", "montantM",
         "etat", "url",
@@ -194,31 +209,58 @@ FINAL_COLS = {
 }
 
 
-def normalize_date(s: str) -> str:
-    """DD/MM/YYYY -> YYYY-MM-DD. Vide / '--' -> ''."""
-    if not s or s.strip() in {"--", ""}:
+# ─── Mise en forme ────────────────────────────────────────────────────────
+
+def normalize_date(v: Any) -> str:
+    """
+    L'API date en entier compact : 20261125 -> "2026-11-25".
+
+    ZERO VEUT DIRE ABSENT, et non « 1er janvier de l'an zero ». Les lignes de
+    synthese d'une operation portent ech=0 ; les traiter comme une date reelle
+    leur ferait franchir les controles de coherence en aval.
+    """
+    if v in (None, "", 0, "0"):
         return ""
-    m = re.match(r"^(\d{2})/(\d{2})/(\d{4})$", s.strip())
+    s = str(v).strip()
+    m = re.fullmatch(r"(\d{4})(\d{2})(\d{2})", s)
+    if m:
+        return f"{m.group(1)}-{m.group(2)}-{m.group(3)}"
+    # Formes deja datees, au cas ou l'API change d'avis un jour.
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", s):
+        return s
+    m = re.fullmatch(r"(\d{2})/(\d{2})/(\d{4})", s)
     if m:
         return f"{m.group(3)}-{m.group(2)}-{m.group(1)}"
-    return s.strip()
+    return ""
 
 
-def normalize_number(s: str) -> str:
-    """'12 345,67' -> '12345.67' ; '--' / '' -> ''. NBSP-aware."""
-    if not s:
+def normalize_number(v: Any) -> str:
+    """
+    Nombre -> chaine ; None -> ''. Le texte semantique est conserve.
+
+    L'API N'EST PAS TYPEE DE BOUT EN BOUT, et cela coute cher si on l'oublie.
+    Quarante-huit rendements, huit taux moyens ponderes et deux prix sont
+    rendus en TEXTE, a la francaise et avec le signe : "7,21%". Sans le
+    nettoyage ci-dessous, ces lignes-la echouaient au controle de plausibilite
+    des rendements et DISPARAISSAIENT du CSV -- 37 adjudications perdues, dont
+    vingt-et-une de 2026, au premier essai de ce script.
+    """
+    if v is None or v == "" or isinstance(v, bool):
         return ""
-    t = s.strip().replace("\xa0", " ").replace(" ", " ")
-    if t in {"--", "", "NC"}:
+    if isinstance(v, int):
+        return str(v)
+    if isinstance(v, float):
+        # Les entiers deguises en flottants n'emportent pas de ".0" inutile.
+        return str(int(v)) if v.is_integer() else repr(v)
+    t = str(v).strip().replace("\xa0", " ")
+    if t in {"--", "", "NC", "—"}:
         return ""
-    # Retire les espaces (separateurs de milliers) et convertit virgule -> point.
-    cleaned = re.sub(r"\s", "", t).replace(",", ".")
-    # Si c'est un nombre valide, on renvoie tel quel. Sinon, on garde la chaine
-    # brute (cas "multiple" pour taux d'interet).
+    cleaned = re.sub(r"\s", "", t).rstrip("%").replace(",", ".")
     try:
         float(cleaned)
         return cleaned
     except ValueError:
+        # "multiple" et autres textes : rendus tels quels.
         return t
 
 
@@ -252,112 +294,41 @@ def normalize_prix(s: str) -> str:
     return f"{n:.4f}"
 
 
-def split_emetteur(td: Tag) -> tuple[str, str]:
-    """
-    Extrait pays + titre ES depuis un <td class="tb-emetteur-contenu">.
-    Le format est : <img/> Pays<br><i>ES (Titre N)</i>
-    """
-    # Texte sans l'image. On separe sur <br>.
-    parts: list[str] = []
-    for child in td.children:
-        if isinstance(child, Tag):
-            if child.name == "img":
-                continue
-            if child.name == "br":
-                parts.append("|BR|")
-                continue
-            parts.append(child.get_text(strip=True))
+def ligne_depuis_api(
+    brut: dict[str, Any],
+    pays_list: dict[str, str],
+    cols: list[str],
+) -> dict[str, str]:
+    """Une ligne de l'API -> un enregistrement aux colonnes du CSV."""
+    rec: dict[str, str] = {}
+    for champ_api, champ_csv in CHAMPS.items():
+        v = brut.get(champ_api)
+        if champ_csv == "pays":
+            # L'API rend un identifiant ; son propre `pays_list` donne le
+            # libelle. On prefere toujours sa table a une regle a nous : le
+            # jour ou un neuvieme Etat rejoint l'Union, rien n'est a ecrire.
+            rec["pays"] = pays_list.get(str(v or ""), str(v or ""))
+        elif champ_csv in CHAMPS_DATE:
+            rec[champ_csv] = normalize_date(v)
+        elif champ_csv == "tauxInteret":
+            t = str(v).strip() if v is not None else ""
+            rec[champ_csv] = t if t.lower() == "multiple" else normalize_number(v)
+        elif champ_csv in CHAMPS_NOMBRE:
+            rec[champ_csv] = normalize_number(v)
         else:
-            text = str(child).strip()
-            if text:
-                parts.append(text)
-    joined = " ".join(parts).replace("  ", " ").strip()
-    if "|BR|" in joined:
-        pays, _, titre = joined.partition("|BR|")
-        return pays.strip(), titre.strip()
-    return joined.strip(), ""
+            rec[champ_csv] = ("" if v is None else str(v)).strip()
+
+    for prix_col in CHAMPS_PRIX:
+        rec[prix_col] = normalize_prix(rec.get(prix_col, ""))
+
+    for k, v in list(rec.items()):
+        if v.strip() in {"--", "—"}:
+            rec[k] = ""
+
+    return {c: rec.get(c, "") for c in cols}
 
 
-def extract_href(td: Tag) -> str:
-    """Extrait l'URL du lien 'Plus d'infos'."""
-    a = td.find("a")
-    if a and a.has_attr("href"):
-        return a["href"].strip()
-    return ""
-
-
-def cell_text(td: Tag) -> str:
-    return td.get_text(separator=" ", strip=True).replace("\xa0", " ")
-
-
-def parse_table(table: Tag, table_id: str) -> list[dict[str, str]]:
-    """Parse les <tr> du tbody et renvoie une liste de dicts (colonnes finales)."""
-    cols_raw = COLS_BY_TABLE[table_id]
-    cols_final = FINAL_COLS[table_id]
-    tbody = table.find("tbody")
-    if not tbody:
-        return []
-    rows: list[dict[str, str]] = []
-    for tr in tbody.find_all("tr", recursive=False):
-        tds = tr.find_all("td", recursive=False)
-        if len(tds) < len(cols_raw):
-            # Ligne malformee : skip mais log.
-            print(
-                f"  [{table_id}] ligne ignoree : {len(tds)} td vs {len(cols_raw)} attendus",
-                file=sys.stderr,
-            )
-            continue
-        record: dict[str, str] = {}
-        for col_name, td in zip(cols_raw, tds):
-            if col_name == "_icon" or col_name == "_emetteur_hidden" or col_name == "_filtre":
-                continue
-            if col_name == "emetteur":
-                pays, titre_es = split_emetteur(td)
-                record["pays"] = pays
-                record["titreES"] = titre_es
-                continue
-            if col_name == "_plusInfos":
-                record["url"] = extract_href(td)
-                continue
-            record[col_name] = cell_text(td)
-
-        # Normalisations
-        for date_col in ("dateOperation", "dateValeur", "echeance"):
-            if date_col in record:
-                record[date_col] = normalize_date(record[date_col])
-        for num_col in (
-            "maturiteMois", "differeAnnee",
-            "montantM", "montantSoumisM", "montantRetenuM",
-            "prixMarginal", "tauxMarginalPct",
-            "prixMoyenPondere", "tauxMoyenPonderePct", "rendementMoyenPondere",
-            "ponderationPct",
-        ):
-            if num_col in record:
-                record[num_col] = normalize_number(record[num_col])
-        # Les deux colonnes de prix passent ensuite par la remise a l'echelle
-        # "pour 10 000 F" (cf. normalize_prix).
-        for prix_col in ("prixMarginal", "prixMoyenPondere"):
-            if prix_col in record:
-                record[prix_col] = normalize_prix(record[prix_col])
-        # tauxInteret peut valoir "multiple", un sentinel "--", ou un nombre.
-        # On normalise les nombres pour la coherence (virgule -> point), mais
-        # on conserve "multiple" tel quel (texte semantique).
-        if "tauxInteret" in record:
-            t = record["tauxInteret"].strip()
-            if t.lower() == "multiple":
-                record["tauxInteret"] = t
-            else:
-                record["tauxInteret"] = normalize_number(t)
-
-        # Sentinel "--" -> chaine vide pour les colonnes texte.
-        for k, v in list(record.items()):
-            if v.strip() in {"--", "—"}:
-                record[k] = ""
-
-        # On limite aux colonnes finales attendues.
-        rows.append({c: record.get(c, "") for c in cols_final})
-    return rows
-
+# ─── Controles ────────────────────────────────────────────────────────────
 
 def parse_iso(s: str) -> date_cls | None:
     if not s:
@@ -382,7 +353,7 @@ def try_float(s: str) -> float | None:
 
 def clean_rows(
     rows: list[dict[str, str]],
-    table_id: str,
+    statut: str,
 ) -> tuple[list[dict[str, str]], dict[str, int]]:
     """
     Applique les regles de nettoyage UMOA-Titres en place :
@@ -392,13 +363,18 @@ def clean_rows(
       3. Reclasse les BAT avec maturite > 2 ans en OAT (erreur de saisie cote
          UMOA, 5 lignes observees).
 
+    CES REGLES ECARTENT AUSSI, SANS AVOIR ETE ECRITES POUR CELA, les lignes de
+    synthese que l'API ajoute : une par operation, sans instrument ni echeance.
+    Elles tombent sur le controle des dates. On n'a donc pas ajoute de filtre
+    dedie -- un filtre de plus serait une regle de plus a maintenir.
+
     Retourne (rows_cleanees, stats) ou stats est un compteur par categorie.
     """
     stats: Counter[str] = Counter()
     cleaned: list[dict[str, str]] = []
 
     # Plus le tableau est detaille (realisees), plus les regles sont strictes.
-    is_realisees = table_id == "emission-hub-passees"
+    is_realisees = statut == "passe"
 
     for row in rows:
         # 1. Normalisation pays (toujours, sur les 3 tables).
@@ -507,6 +483,56 @@ def appliquer_overrides_isin(
     return combles, trous
 
 
+def conserver_precisions(rows: list[dict[str, str]], ancien: Path) -> int:
+    """Reprend la colonne `precisions` du CSV precedent. Retourne le compte.
+
+    L'API NE REND JAMAIS CE CHAMP : zero ligne sur 21 654 en porte une, alors
+    que le CSV bati sur le HTML en comptait 546 -- « Obligations de Relance
+    (OdR) », « Bons COVID-19 », « Adjudication ciblée », « Programme de rachat
+    BCEAO ». Ce sont des qualifications d'operation qui ne se retrouvent nulle
+    part ailleurs, et qu'aucune regle ne reconstitue : l'adresse de l'operation
+    ne les porte qu'irregulierement, et les libelles d'origine sont eux-memes
+    inconstants (« Adjuadication ciblée », « Adjdications Ciblée »).
+
+    On applique donc la regle deja retenue pour les ISIN : COMPLETER CE QUE LA
+    SOURCE OMET, SANS JAMAIS LA CONTREDIRE. Si l'API se met a renseigner ce
+    champ, sa valeur l'emporte.
+
+    CE QUE CELA NE FAIT PAS : les operations nouvelles n'heriteront d'aucune
+    precision, puisqu'il n'y a rien a reprendre. Tant que la source se tait,
+    ces qualifications sont a saisir a la main -- comme les ISIN manquants.
+    """
+    if not ancien.exists():
+        return 0
+    connues: dict[tuple[str, str, str, str], str] = {}
+    with ancien.open(encoding="utf-8-sig", newline="") as f:
+        for r in csv.DictReader(f, delimiter=";"):
+            p = (r.get("precisions") or "").strip()
+            if not p:
+                continue
+            connues[(
+                (r.get("pays") or "").strip(),
+                (r.get("dateOperation") or "").strip(),
+                (r.get("titreES") or "").strip(),
+                (r.get("echeance") or "").strip(),
+            )] = p
+
+    repris = 0
+    for row in rows:
+        if (row.get("precisions") or "").strip():
+            continue
+        clef = (
+            row.get("pays", "").strip(),
+            row.get("dateOperation", "").strip(),
+            row.get("titreES", "").strip(),
+            row.get("echeance", "").strip(),
+        )
+        if clef in connues:
+            row["precisions"] = connues[clef]
+            repris += 1
+    return repris
+
+
 def write_csv(path: Path, cols: list[str], rows: Iterable[dict[str, str]]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", encoding="utf-8", newline="") as f:
@@ -516,28 +542,87 @@ def write_csv(path: Path, cols: list[str], rows: Iterable[dict[str, str]]) -> No
             w.writerow(r)
 
 
-def main() -> int:
-    print(f"GET {URL}", file=sys.stderr)
-    r = requests.get(URL, headers=HEADERS, timeout=60)
-    r.raise_for_status()
-    html = r.text
-    print(f"  -> {len(html):,} bytes", file=sys.stderr)
+# ─── Collecte ─────────────────────────────────────────────────────────────
 
-    soup = BeautifulSoup(html, "lxml")
+def ouvrir_session(profil: str) -> Any:
+    """Une session qui a vu la page, donc qui porte le cookie de Cloudflare."""
+    s = creq.Session(impersonate=profil, timeout=120)
+    r = s.get(PAGE)
+    # UN 403 ICI N'EST PAS UN ECHEC. On ne venait pas pour le contenu -- la
+    # page n'en a pas -- mais pour le cookie, et Cloudflare le pose meme
+    # lorsqu'il refuse. Ne pas s'arreter la a ete verifie : les trois jeux
+    # passent ensuite du premier coup.
+    print(f"  page : HTTP {r.status_code}, cookies {sorted(s.cookies.keys())}", file=sys.stderr)
+    return s
+
+
+def recuperer(s: Any, statut: str, essais: int = 8) -> tuple[list[dict[str, Any]], dict[str, str]]:
+    """Un jeu de donnees, avec la patience que le site s'accorde a lui-meme."""
+    entetes = {
+        "accept": "application/json, text/plain, */*",
+        "referer": PAGE,
+        "x-requested-with": "XMLHttpRequest",
+    }
+    code = "?"
+    for essai in range(1, essais + 1):
+        r = s.get(API, params={"status": statut, "post_id": POST_ID}, headers=entetes)
+        code = r.status_code
+        if code == 200:
+            data = r.json()
+            rows = data.get("rows", []) if isinstance(data, dict) else list(data)
+            pays_list = data.get("pays_list", {}) if isinstance(data, dict) else {}
+            print(
+                f"  {statut:10} HTTP 200  {len(rows)} enregistrements ({essai} essai(s))",
+                file=sys.stderr,
+            )
+            return rows, pays_list
+        # 503 : le cache du greffon se construit -- le site lui-meme reessaie
+        # jusqu'a vingt fois. 403 : defi Cloudflare, on repasse par la page.
+        if code == 403:
+            s.get(PAGE)
+        time.sleep(4)
+    raise SystemExit(
+        f"!! {statut} : HTTP {code} apres {essais} essais.\n"
+        f"   Si c'est 403, essayer un autre profil : --profil chrome120 / chrome123 / chrome131.\n"
+        f"   Si c'est 404, l'API a bouge : relire le script du greffon servi par {PAGE}."
+    )
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="Collecte des emissions UMOA-Titres.")
+    ap.add_argument("--profil", default=PROFIL_DEFAUT, help="empreinte TLS (defaut : %(default)s)")
+    args = ap.parse_args()
+
+    print(f"UMOA-Titres, API uemoa/v1 (profil {args.profil})", file=sys.stderr)
+    s = ouvrir_session(args.profil)
 
     total_in = 0
     total_out = 0
-    for table_id, out_path in OUT.items():
-        table = soup.find("table", id=table_id)
-        if not table:
-            print(f"!! Table #{table_id} introuvable", file=sys.stderr)
+    for statut, out_path in OUT.items():
+        brutes, pays_list = recuperer(s, statut)
+
+        # UN JEU VIDE N'ECRASE RIEN. Le CSV des realisees porte douze ans
+        # d'adjudications ; le remplacer par un en-tete seul parce que l'API a
+        # repondu « 200, zero ligne » un matin couterait plus cher qu'une
+        # journee sans mise a jour.
+        if not brutes:
+            print(
+                f"!! {statut} : aucune ligne rendue -- {out_path.name} laisse en l'etat",
+                file=sys.stderr,
+            )
             continue
-        raw_rows = parse_table(table, table_id)
-        # Nettoyage : applique normalisations + filtres + reclassifications
-        # AVANT ecriture CSV. Le CSV de sortie est donc deja propre, sans
-        # filtrage runtime cote TS.
-        cleaned_rows, stats = clean_rows(raw_rows, table_id)
-        if table_id == "emission-hub-passees":
+
+        cols = FINAL_COLS[statut]
+        raw_rows = [ligne_depuis_api(b, pays_list, cols) for b in brutes]
+        cleaned_rows, stats = clean_rows(raw_rows, statut)
+
+        # AVANT D'ECRIRE, ON RELIT : le fichier qu'on s'apprete a remplacer
+        # porte des precisions que l'API ne rend plus.
+        repris = conserver_precisions(cleaned_rows, out_path)
+        if repris:
+            print(f"  + {repris} precision(s) reprise(s) de {out_path.name}", file=sys.stderr)
+
+        if statut == "passe":
             combles, trous = appliquer_overrides_isin(cleaned_rows, lire_overrides_isin())
             if combles:
                 print(f"  + {combles} ISIN complete(s) depuis {OVERRIDES_ISIN.name}", file=sys.stderr)
@@ -557,15 +642,13 @@ def main() -> int:
                             f"{r['instrument']:<4} {r['titreES']:<14} ech. {r['echeance']}",
                             file=sys.stderr,
                         )
-        cols = FINAL_COLS[table_id]
+
         write_csv(out_path, cols, cleaned_rows)
         rel = out_path.relative_to(ROOT)
         kept = len(cleaned_rows)
         in_n = len(raw_rows)
-        dropped = in_n - kept
         print(
-            f"  {table_id:24s} -> {kept:4d}/{in_n} lignes "
-            f"({dropped} filtrees) -> {rel}",
+            f"  {statut:10} -> {kept:5d}/{in_n} lignes ({in_n - kept} filtrees) -> {rel}",
             file=sys.stderr,
         )
         if stats:

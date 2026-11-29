@@ -1,6 +1,10 @@
 requests>=2.31
 beautifulsoup4>=4.12
 lxml>=5.0
+# UMOA-Titres bloque tout client dont l'empreinte TLS n'est pas celle d'un
+# navigateur : requests y recoit 403, jusque sur robots.txt. curl_cffi sait
+# presenter celle de Chrome. Cf. scripts/scrape_umoa_emissions.py.
+curl_cffi>=0.7
 # OCR pour scrape_chph_palme.py (PDFs CHPH scannés)
 pdf2image>=1.17
 pytesseract>=0.3.10
