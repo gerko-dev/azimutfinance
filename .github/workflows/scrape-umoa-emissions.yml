@@ -1,4 +1,5 @@
-# Scrape les 3 tableaux d'emissions UMOA-Titres :
+# Collecte les 3 jeux d'emissions UMOA-Titres, via l'API JSON du site
+# (wp-json/uemoa/v1/emissions) et non plus par analyse du HTML :
 #   - data/umoa-emissions-realisees.csv  (historique complet, adjudications)
 #   - data/umoa-emissions-a-venir.csv    (prochaines emissions)
 #   - data/umoa-emissions-planifiees.csv (calendrier annuel)
@@ -44,10 +45,21 @@ jobs:
           python-version: "3.12"
           cache: "pip"
 
+      # CETTE LISTE EST ECRITE EN DUR, ET NON LUE DE scripts/requirements.txt.
+      # Le piege a mordu : curl_cffi a ete declare dans requirements.txt le
+      # 29 novembre 2026, le job a ete relance, et il est tombe sur
+      # « ModuleNotFoundError: No module named 'curl_cffi' » -- la liste
+      # ci-dessous n'avait pas bouge. Qui ajoute une dependance au collecteur
+      # doit la poser ICI.
+      #
+      # curl_cffi SEUL : depuis le passage a l'API JSON, scrape_umoa_emissions
+      # n'importe plus ni requests, ni BeautifulSoup, ni lxml -- il n'y a plus
+      # de HTML a analyser. build_umoa_yield_curves, lui, n'a jamais utilise
+      # que la bibliotheque standard.
       - name: Install Python dependencies
         run: |
           python -m pip install --upgrade pip
-          python -m pip install requests beautifulsoup4 lxml
+          python -m pip install curl_cffi
 
       - name: Scrape UMOA-Titres
         run: python scripts/scrape_umoa_emissions.py
@@ -90,7 +102,7 @@ jobs:
           git commit \
             -m "chore(data): refresh UMOA-Titres emissions + courbes ${DATE_TAG}" \
             -m "Mise a jour automatique via GitHub Actions (workflow scrape-umoa-emissions)." \
-            -m "Source : umoatitres.org, page emissions-professionnels-3."
+            -m "Source : umoatitres.org, API wp-json/uemoa/v1/emissions."
           # Retry pour gerer les pushs concurrents avec d'autres workflows
           # (scrape-boc, scrape-sika...) sur main.
           # Filet : si une etape future ecrit un fichier qu'on oublie
