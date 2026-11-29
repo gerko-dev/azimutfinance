@@ -1,0 +1,89 @@
+# =========================================================================
+# SONDE JETABLE -- a supprimer une fois la question tranchee
+# =========================================================================
+#
+# LA QUESTION, ET C'EST LA DERNIERE. La sonde precedente a etabli que
+# Cloudflare refuse l'adresse du runner, quelle que soit l'empreinte TLS :
+# dix-sept profils, dix-sept refus. Mais treize d'entre eux recevaient un
+# DEFI JAVASCRIPT plutot qu'un blocage sec -- et un defi, contrairement a un
+# blocage, se resout : c'est un calcul que le navigateur execute.
+#
+# Reste donc a savoir si un vrai Chromium, depuis cette meme adresse, passe
+# la porte. Si oui, la collecte peut rester en integration continue. Si non,
+# elle devra tourner depuis un reseau que le site accepte, et il n'y aura
+# plus rien a tenter de ce cote.
+#
+# Lecture seule : aucune ecriture, aucun commit. En cas d'echec, la page et
+# sa capture d'ecran sont deposees en artefact, pour qu'on voie CE QUE
+# Cloudflare a reellement servi au lieu de le deviner.
+#
+# SE DECLENCHE AU PUSH DE SA PROPRE BRANCHE : pas de passage par main.
+
+name: Sonde UMOA-Titres (Playwright)
+
+on:
+  push:
+    branches:
+      - "sonde/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sonder:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Installer Playwright et son Chromium
+        run: |
+          python -m pip install --quiet --upgrade pip playwright
+          python -m playwright install --with-deps chromium
+
+      # XVFB, PARCE QUE LE NAVIGATEUR TOURNE AVEC UNE TETE. Le mode sans
+      # tete se reconnait a une dizaine de signaux que Cloudflare sait lire ;
+      # un ecran virtuel coute deux secondes et supprime la question.
+      - name: Installer un ecran virtuel
+        run: sudo apt-get install -y --no-install-recommends xvfb
+
+      - name: Qui est ce runner, vu de l'exterieur
+        run: curl -s --max-time 20 https://ipinfo.io/json || true
+
+      - name: Collecter par navigateur
+        run: xvfb-run -a python scripts/collecter_umoa_playwright.py .umoa-brut
+
+      - name: Ce qui a ete collecte
+        if: success()
+        run: |
+          echo "=== fichiers deposes ==="
+          ls -lh .umoa-brut/
+          echo ""
+          echo "=== nombre d'enregistrements par jeu ==="
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          for f in sorted(Path(".umoa-brut").glob("*.json")):
+              d = json.loads(f.read_text(encoding="utf-8"))
+              lignes = d.get("rows", d) if isinstance(d, dict) else d
+              print(f"{f.name:<30} {len(lignes):>6} enregistrements")
+          PY
+
+      # CE QUE CLOUDFLARE A SERVI, et non ce qu'on suppose qu'il a servi.
+      - name: Deposer les traces en cas d'echec
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: trace-cloudflare
+          path: .umoa-brut/
+          if-no-files-found: ignore
+          retention-days: 7
