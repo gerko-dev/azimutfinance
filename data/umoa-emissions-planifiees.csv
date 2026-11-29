@@ -1,17 +1,332 @@
 pays;titreES;instrument;precisions;dateOperation;montantM;etat;url
-Côte d'Ivoire;;;;2026-12-29;75000;réalisée;https://www.umoatitres.org/fr/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-de-la-cote-divoire-du-29-12-2026/
-Mali;;;;2026-12-23;50130;réalisée;https://www.umoatitres.org/fr/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-mali-du-23-12-2026/
-Côte d'Ivoire;;;;2026-12-22;80000;réalisée;https://www.umoatitres.org/fr/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-de-la-cote-divoire-du-22-12-2026/
-Guinée Bissau;;;;2026-12-21;3550;réalisée;https://www.umoatitres.org/fr/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-de-la-guinee-bissau-du-21-12-2026/
-Sénégal;;;;2026-12-18;58100;réalisée;https://www.umoatitres.org/fr/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-senegal-du-18-12-2026/
-Burkina Faso;;;;2026-12-16;30000;réalisée;https://www.umoatitres.org/fr/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-burkina-du-16-12-2026/
-Côte d'Ivoire;;;;2026-12-15;80000;réalisée;https://www.umoatitres.org/fr/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-de-la-cote-divoire-du-15-12-2026/
-Mali;;;;2026-12-09;55000;réalisée;https://www.umoatitres.org/fr/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-mali-du-09-12-2026/
-Guinée Bissau;;;;2026-12-08;7500;réalisée;https://www.umoatitres.org/fr/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-de-la-guinee-bissau-du-08-12-2026/
-Sénégal;;;;2026-12-04;70000;réalisée;https://www.umoatitres.org/fr/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-senegal-du-04-12-2026/
-Niger;;;;2026-12-03;33600;réalisée;https://www.umoatitres.org/fr/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-niger-du-03-12-2026/
-Burkina Faso;;;;2026-12-02;30000;réalisée;https://www.umoatitres.org/fr/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-burkina-du-02-12-2026/
-Côte d'Ivoire;;;;2026-12-01;80000;réalisée;https://www.umoatitres.org/fr/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-de-la-cote-divoire-du-01-12-2026/
-Côte d'Ivoire;;;;2026-11-24;80000;réalisée;https://www.umoatitres.org/fr/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-de-la-cote-divoire-du-24-11-2026/
-Sénégal;;;;2026-11-20;90000;réalisée;https://www.umoatitres.org/fr/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-senegal-du-20-11-2026/
-Niger;;;;2026-11-19;40000;réalisée;https://www.umoatitres.org/fr/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-niger-du-19-11-2026/
+Côte d'Ivoire;;;;2026-12-29;75000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-de-la-cote-divoire-du-29-12-2026/
+Mali;;;;2026-12-23;50130;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-mali-du-23-12-2026/
+Côte d'Ivoire;;;;2026-12-22;80000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-de-la-cote-divoire-du-22-12-2026/
+Guinée Bissau;;;;2026-12-21;3550;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-de-la-guinee-bissau-du-21-12-2026/
+Sénégal;;;;2026-12-18;58100;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-senegal-du-18-12-2026/
+Burkina Faso;;;;2026-12-16;30000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-burkina-du-16-12-2026/
+Côte d'Ivoire;;;;2026-12-15;80000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-de-la-cote-divoire-du-15-12-2026/
+Mali;;;;2026-12-09;55000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-mali-du-09-12-2026/
+Guinée Bissau;;;;2026-12-08;7500;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-de-la-guinee-bissau-du-08-12-2026/
+Sénégal;;;;2026-12-04;70000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-senegal-du-04-12-2026/
+Niger;;;;2026-12-03;33600;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-niger-du-03-12-2026/
+Niger;;;;2026-11-19;40000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-niger-du-19-11-2026/
+Togo;;;;2026-11-13;25000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-togo-du-13-11-2026/
+Niger;;;;2026-11-05;40000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-niger-du-05-11-2026/
+Togo;;;;2026-10-30;30000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-togo-du-30-10-2026/
+Niger;;;;2026-10-22;40000;planifiée;https://umoatitres.org/emission/emission-simultanee-dobligations-du-tresor-du-niger-du-22-10-2026/
+Togo;;;;2026-10-16;25000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-togo-du-16-10-2026/
+Niger;;;;2026-09-24;20000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-niger-du-24-09-2026/
+Côte d'Ivoire;;;;2026-09-22;60000;annulée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-de-la-cote-divoire-du-22-09-2026/
+Togo;;;;2026-09-18;35000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-togo-du-18-09-2026/
+Niger;;;;2026-09-10;20000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-niger-du-10-09-2026/
+Togo;;;;2026-09-04;25000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-togo-du-04-09-2026/
+Bénin;;;;2026-09-03;40000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-benin-du-03-09-2026/
+Mali;;OAT;;2026-09-02;-9050;réalisée;https://umoatitres.org/emission/rachat-de-dobligations-du-tresor-du-mali-du-02-09-2026/
+Niger;;;;2026-08-27;20000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-niger-du-27-08-2026/
+Mali;;;;2026-08-24;70000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-mali-du-24-08-2026/
+Bénin;;;;2026-08-20;50000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-benin-du-20-08-2026/
+Bénin;;;;2026-08-06;50000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-benin-du-06-08-2026/
+Niger;;;;2026-07-30;20000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-niger-du-30-07-2026/
+Côte d'Ivoire;;;;2026-07-28;65000;annulée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-de-la-cote-divoire-du-28-07-2026/
+Bénin;;;;2026-07-17;40000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-benin-du-17-09-2026/
+Niger;;;;2026-07-16;35000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-niger-du-16-07-2026/
+Sénégal;;;;2026-07-03;100000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-senegal-du-03-06-2026/
+Niger;ES (Titre 1);;;2026-06-18;55000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-niger-du-18-06-2026/
+Niger;ES (Titre 2);;;2026-06-18;55000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-niger-du-18-06-2026/
+Niger;ES (Titre 3);;;2026-06-18;55000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-niger-du-18-06-2026/
+Niger;ES (Titre 4);;;2026-06-18;55000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-niger-du-18-06-2026/
+Niger;ES (Titre 5);;;2026-06-18;55000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-niger-du-18-06-2026/
+Niger;ES (Titre 6);;;2026-06-18;55000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-niger-du-18-06-2026/
+Niger;ES (Titre 7);;;2026-06-18;55000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-niger-du-18-06-2026/
+Niger;ES (Titre 8);;;2026-06-18;55000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-niger-du-18-06-2026/
+Niger;ES (Titre 9);;;2026-06-18;55000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-niger-du-18-06-2026/
+Niger;ES (Titre 10);;;2026-06-18;55000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-niger-du-18-06-2026/
+Niger;ES (Titre 11);;;2026-06-18;55000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-niger-du-18-06-2026/
+Niger;ES (Titre 12);;;2026-06-18;55000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-niger-du-18-06-2026/
+Niger;ES (Titre 13);;;2026-06-18;55000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-niger-du-18-06-2026/
+Niger;ES (Titre 14);;;2026-06-18;55000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-niger-du-18-06-2026/
+Niger;ES (Titre 15);;;2026-06-18;55000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-niger-du-18-06-2026/
+Niger;ES (Titre 16);;;2026-06-18;55000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-niger-du-18-06-2026/
+Niger;ES (Titre 17);;;2026-06-18;55000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-niger-du-18-06-2026/
+Niger;ES (Titre 18);;;2026-06-18;55000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-niger-du-18-06-2026/
+Niger;ES (Titre 19);;;2026-06-18;55000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-niger-du-18-06-2026/
+Niger;ES (Titre 20);;;2026-06-18;55000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-niger-du-18-06-2026/
+Niger;ES (Titre 21);;;2026-06-18;55000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-niger-du-18-06-2026/
+Niger;ES (Titre 1);;;2026-06-04;80000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-niger-du-04-06-2026/
+Niger;ES (Titre 2);;;2026-06-04;80000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-niger-du-04-06-2026/
+Niger;ES (Titre 3);;;2026-06-04;80000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-niger-du-04-06-2026/
+Niger;ES (Titre 4);;;2026-06-04;80000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-niger-du-04-06-2026/
+Niger;ES (Titre 5);;;2026-06-04;80000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-niger-du-04-06-2026/
+Niger;ES (Titre 6);;;2026-06-04;80000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-niger-du-04-06-2026/
+Niger;ES (Titre 7);;;2026-06-04;80000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-niger-du-04-06-2026/
+Niger;ES (Titre 8);;;2026-06-04;80000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-niger-du-04-06-2026/
+Niger;ES (Titre 9);;;2026-06-04;80000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-niger-du-04-06-2026/
+Niger;ES (Titre 10);;;2026-06-04;80000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-niger-du-04-06-2026/
+Niger;ES (Titre 11);;;2026-06-04;80000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-niger-du-04-06-2026/
+Niger;ES (Titre 12);;;2026-06-04;80000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-niger-du-04-06-2026/
+Niger;ES (Titre 13);;;2026-06-04;80000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-niger-du-04-06-2026/
+Niger;ES (Titre 14);;;2026-06-04;80000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-niger-du-04-06-2026/
+Niger;ES (Titre 15);;;2026-06-04;80000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-niger-du-04-06-2026/
+Niger;ES (Titre 16);;;2026-06-04;80000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-niger-du-04-06-2026/
+Niger;ES (Titre 17);;;2026-06-04;80000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-niger-du-04-06-2026/
+Niger;ES (Titre 18);;;2026-06-04;80000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-niger-du-04-06-2026/
+Niger;ES (Titre 19);;;2026-06-04;80000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-niger-du-04-06-2026/
+Niger;ES (Titre 20);;;2026-06-04;80000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-niger-du-04-06-2026/
+Niger;ES (Titre 21);;;2026-06-04;80000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-niger-du-04-06-2026/
+Niger;ES (Titre 1);BAT;;2026-05-21;180810;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-du-niger-du-21-05-2026/
+Niger;ES (Titre 2);OAT;;2026-05-21;180810;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-du-niger-du-21-05-2026/
+Niger;ES (Titre 3);OAT;;2026-05-21;180810;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-du-niger-du-21-05-2026/
+Niger;ES (Titre 4);OAT;;2026-05-21;180810;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-du-niger-du-21-05-2026/
+Niger;ES (Titre 1);;;2026-05-21;50000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-niger-du-21-05-2026/
+Niger;ES (Titre 2);;;2026-05-21;50000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-niger-du-21-05-2026/
+Niger;ES (Titre 3);;;2026-05-21;50000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-niger-du-21-05-2026/
+Niger;ES (Titre 4);;;2026-05-21;50000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-niger-du-21-05-2026/
+Niger;ES (Titre 5);;;2026-05-21;50000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-niger-du-21-05-2026/
+Niger;ES (Titre 6);;;2026-05-21;50000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-niger-du-21-05-2026/
+Niger;ES (Titre 7);;;2026-05-21;50000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-niger-du-21-05-2026/
+Niger;ES (Titre 8);;;2026-05-21;50000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-niger-du-21-05-2026/
+Niger;ES (Titre 9);;;2026-05-21;50000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-niger-du-21-05-2026/
+Niger;ES (Titre 10);;;2026-05-21;50000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-niger-du-21-05-2026/
+Niger;ES (Titre 11);;;2026-05-21;50000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-niger-du-21-05-2026/
+Niger;ES (Titre 12);;;2026-05-21;50000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-niger-du-21-05-2026/
+Niger;ES (Titre 13);;;2026-05-21;50000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-niger-du-21-05-2026/
+Niger;ES (Titre 14);;;2026-05-21;50000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-niger-du-21-05-2026/
+Niger;ES (Titre 15);;;2026-05-21;50000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-niger-du-21-05-2026/
+Niger;ES (Titre 16);;;2026-05-21;50000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-niger-du-21-05-2026/
+Niger;ES (Titre 17);;;2026-05-21;50000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-niger-du-21-05-2026/
+Niger;ES (Titre 18);;;2026-05-21;50000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-niger-du-21-05-2026/
+Niger;ES (Titre 19);;;2026-05-21;50000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-niger-du-21-05-2026/
+Niger;ES (Titre 20);;;2026-05-21;50000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-niger-du-21-05-2026/
+Niger;ES (Titre 21);;;2026-05-21;50000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-niger-du-21-05-2026/
+Mali;ES (Titre 1);;;2026-05-18;81900;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-mali-du-18-05-2026/
+Mali;ES (Titre 2);;;2026-05-18;81900;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-mali-du-18-05-2026/
+Mali;ES (Titre 3);;;2026-05-18;81900;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-mali-du-18-05-2026/
+Mali;ES (Titre 4);;;2026-05-18;81900;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-mali-du-18-05-2026/
+Mali;ES (Titre 5);;;2026-05-18;81900;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-mali-du-18-05-2026/
+Mali;ES (Titre 6);;;2026-05-18;81900;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-mali-du-18-05-2026/
+Mali;ES (Titre 7);;;2026-05-18;81900;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-mali-du-18-05-2026/
+Mali;ES (Titre 8);;;2026-05-18;81900;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-mali-du-18-05-2026/
+Mali;ES (Titre 9);;;2026-05-18;81900;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-mali-du-18-05-2026/
+Mali;ES (Titre 10);;;2026-05-18;81900;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-mali-du-18-05-2026/
+Mali;ES (Titre 11);;;2026-05-18;81900;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-mali-du-18-05-2026/
+Mali;ES (Titre 12);;;2026-05-18;81900;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-mali-du-18-05-2026/
+Mali;ES (Titre 13);;;2026-05-18;81900;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-mali-du-18-05-2026/
+Mali;ES (Titre 14);;;2026-05-18;81900;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-mali-du-18-05-2026/
+Mali;ES (Titre 15);;;2026-05-18;81900;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-mali-du-18-05-2026/
+Mali;ES (Titre 16);;;2026-05-18;81900;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-mali-du-18-05-2026/
+Mali;ES (Titre 17);;;2026-05-18;81900;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-mali-du-18-05-2026/
+Mali;ES (Titre 18);;;2026-05-18;81900;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-mali-du-18-05-2026/
+Mali;ES (Titre 19);;;2026-05-18;81900;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-mali-du-18-05-2026/
+Mali;ES (Titre 20);;;2026-05-18;81900;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-mali-du-18-05-2026/
+Mali;ES (Titre 21);;;2026-05-18;81900;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-mali-du-18-05-2026/
+Togo;ES (Titre 1);;;2026-05-15;35000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-togo-du-15-05-2026/
+Togo;ES (Titre 2);;;2026-05-15;35000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-togo-du-15-05-2026/
+Togo;ES (Titre 3);;;2026-05-15;35000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-togo-du-15-05-2026/
+Togo;ES (Titre 4);;;2026-05-15;35000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-togo-du-15-05-2026/
+Togo;ES (Titre 5);;;2026-05-15;35000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-togo-du-15-05-2026/
+Togo;ES (Titre 6);;;2026-05-15;35000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-togo-du-15-05-2026/
+Togo;ES (Titre 7);;;2026-05-15;35000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-togo-du-15-05-2026/
+Togo;ES (Titre 8);;;2026-05-15;35000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-togo-du-15-05-2026/
+Togo;ES (Titre 9);;;2026-05-15;35000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-togo-du-15-05-2026/
+Togo;ES (Titre 10);;;2026-05-15;35000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-togo-du-15-05-2026/
+Togo;ES (Titre 11);;;2026-05-15;35000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-togo-du-15-05-2026/
+Togo;ES (Titre 12);;;2026-05-15;35000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-togo-du-15-05-2026/
+Togo;ES (Titre 13);;;2026-05-15;35000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-togo-du-15-05-2026/
+Togo;ES (Titre 14);;;2026-05-15;35000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-togo-du-15-05-2026/
+Togo;ES (Titre 15);;;2026-05-15;35000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-togo-du-15-05-2026/
+Togo;ES (Titre 16);;;2026-05-15;35000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-togo-du-15-05-2026/
+Togo;ES (Titre 17);;;2026-05-15;35000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-togo-du-15-05-2026/
+Togo;ES (Titre 18);;;2026-05-15;35000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-togo-du-15-05-2026/
+Togo;ES (Titre 19);;;2026-05-15;35000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-togo-du-15-05-2026/
+Togo;ES (Titre 20);;;2026-05-15;35000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-togo-du-15-05-2026/
+Togo;ES (Titre 21);;;2026-05-15;35000;planifiée;https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-togo-du-15-05-2026/
+Côte d'Ivoire;ES (Titre 1);OAT;;2026-04-27;42188;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-de-la-cote-divoire-du-27-04-2026/
+Côte d'Ivoire;ES (Titre 2);OAT;;2026-04-27;42188;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-de-la-cote-divoire-du-27-04-2026/
+Côte d'Ivoire;ES (Titre 3);OAT;;2026-04-27;42188;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-de-la-cote-divoire-du-27-04-2026/
+Côte d'Ivoire;ES (Titre 4);OAT;;2026-04-27;42188;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-de-la-cote-divoire-du-27-04-2026/
+Côte d'Ivoire;ES (Titre 5);BAT;;2026-04-27;42188;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-de-la-cote-divoire-du-27-04-2026/
+Côte d'Ivoire;ES (Titre 6);OAT;;2026-04-27;42188;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-de-la-cote-divoire-du-27-04-2026/
+Côte d'Ivoire;ES (Titre 7);OAT;;2026-04-27;42188;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-de-la-cote-divoire-du-27-04-2026/
+Côte d'Ivoire;ES (Titre 8);OAT;;2026-04-27;42188;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-de-la-cote-divoire-du-27-04-2026/
+Côte d'Ivoire;ES (Titre 9);;;2026-04-27;42188;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-de-la-cote-divoire-du-27-04-2026/
+Côte d'Ivoire;ES (Titre 10);;;2026-04-27;42188;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-de-la-cote-divoire-du-27-04-2026/
+Côte d'Ivoire;ES (Titre 11);;;2026-04-27;42188;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-de-la-cote-divoire-du-27-04-2026/
+Côte d'Ivoire;ES (Titre 12);;;2026-04-27;42188;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-de-la-cote-divoire-du-27-04-2026/
+Côte d'Ivoire;ES (Titre 13);;;2026-04-27;42188;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-de-la-cote-divoire-du-27-04-2026/
+Côte d'Ivoire;ES (Titre 14);;;2026-04-27;42188;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-de-la-cote-divoire-du-27-04-2026/
+Côte d'Ivoire;ES (Titre 15);;;2026-04-27;42188;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-de-la-cote-divoire-du-27-04-2026/
+Côte d'Ivoire;ES (Titre 16);;;2026-04-27;42188;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-de-la-cote-divoire-du-27-04-2026/
+Côte d'Ivoire;ES (Titre 17);;;2026-04-27;42188;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-de-la-cote-divoire-du-27-04-2026/
+Côte d'Ivoire;ES (Titre 18);;;2026-04-27;42188;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-de-la-cote-divoire-du-27-04-2026/
+Côte d'Ivoire;ES (Titre 19);;;2026-04-27;42188;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-de-la-cote-divoire-du-27-04-2026/
+Côte d'Ivoire;ES (Titre 20);;;2026-04-27;42188;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-de-la-cote-divoire-du-27-04-2026/
+Côte d'Ivoire;ES (Titre 21);;;2026-04-27;42188;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-de-la-cote-divoire-du-27-04-2026/
+Côte d'Ivoire;ES (Titre 1);OAT;;2026-04-14;95501;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-de-la-cote-divoire-du-14-04-2026/
+Côte d'Ivoire;ES (Titre 2);OAT;;2026-04-14;95501;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-de-la-cote-divoire-du-14-04-2026/
+Côte d'Ivoire;ES (Titre 3);OAT;;2026-04-14;95501;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-de-la-cote-divoire-du-14-04-2026/
+Côte d'Ivoire;ES (Titre 4);OAT;;2026-04-14;95501;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-de-la-cote-divoire-du-14-04-2026/
+Côte d'Ivoire;ES (Titre 5);OAT;;2026-04-14;95501;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-de-la-cote-divoire-du-14-04-2026/
+Côte d'Ivoire;ES (Titre 6);OAT;;2026-04-14;95501;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-de-la-cote-divoire-du-14-04-2026/
+Côte d'Ivoire;ES (Titre 7);OAT;;2026-04-14;95501;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-de-la-cote-divoire-du-14-04-2026/
+Côte d'Ivoire;ES (Titre 8);OAT;;2026-04-14;95501;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-de-la-cote-divoire-du-14-04-2026/
+Côte d'Ivoire;ES (Titre 9);OAT;;2026-04-14;95501;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-de-la-cote-divoire-du-14-04-2026/
+Côte d'Ivoire;ES (Titre 10);BAT;;2026-04-14;95501;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-de-la-cote-divoire-du-14-04-2026/
+Côte d'Ivoire;ES (Titre 11);BAT;;2026-04-14;95501;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-de-la-cote-divoire-du-14-04-2026/
+Côte d'Ivoire;ES (Titre 12);BAT;;2026-04-14;95501;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-de-la-cote-divoire-du-14-04-2026/
+Côte d'Ivoire;ES (Titre 13);;;2026-04-14;95501;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-de-la-cote-divoire-du-14-04-2026/
+Côte d'Ivoire;ES (Titre 14);;;2026-04-14;95501;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-de-la-cote-divoire-du-14-04-2026/
+Côte d'Ivoire;ES (Titre 15);;;2026-04-14;95501;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-de-la-cote-divoire-du-14-04-2026/
+Côte d'Ivoire;ES (Titre 16);;;2026-04-14;95501;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-de-la-cote-divoire-du-14-04-2026/
+Côte d'Ivoire;ES (Titre 17);;;2026-04-14;95501;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-de-la-cote-divoire-du-14-04-2026/
+Côte d'Ivoire;ES (Titre 18);;;2026-04-14;95501;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-de-la-cote-divoire-du-14-04-2026/
+Côte d'Ivoire;ES (Titre 19);;;2026-04-14;95501;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-de-la-cote-divoire-du-14-04-2026/
+Côte d'Ivoire;ES (Titre 20);;;2026-04-14;95501;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-de-la-cote-divoire-du-14-04-2026/
+Côte d'Ivoire;ES (Titre 21);;;2026-04-14;95501;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-de-la-cote-divoire-du-14-04-2026/
+Mali;ES (Titre 1);OAT;;2026-04-01;18088.21;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-du-mali-du-01-04-2026/
+Mali;ES (Titre 2);OAT;;2026-04-01;18088.21;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-du-mali-du-01-04-2026/
+Mali;ES (Titre 3);OAT;;2026-04-01;18088.21;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-du-mali-du-01-04-2026/
+Mali;ES (Titre 4);BAT;;2026-04-01;18088.21;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-du-mali-du-01-04-2026/
+Mali;ES (Titre 5);BAT;;2026-04-01;18088.21;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-du-mali-du-01-04-2026/
+Mali;ES (Titre 6);;;2026-04-01;18088.21;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-du-mali-du-01-04-2026/
+Mali;ES (Titre 7);;;2026-04-01;18088.21;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-du-mali-du-01-04-2026/
+Mali;ES (Titre 8);;;2026-04-01;18088.21;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-du-mali-du-01-04-2026/
+Mali;ES (Titre 9);;;2026-04-01;18088.21;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-du-mali-du-01-04-2026/
+Mali;ES (Titre 10);;;2026-04-01;18088.21;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-du-mali-du-01-04-2026/
+Mali;ES (Titre 11);;;2026-04-01;18088.21;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-du-mali-du-01-04-2026/
+Mali;ES (Titre 12);;;2026-04-01;18088.21;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-du-mali-du-01-04-2026/
+Mali;ES (Titre 13);;;2026-04-01;18088.21;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-du-mali-du-01-04-2026/
+Mali;ES (Titre 14);;;2026-04-01;18088.21;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-du-mali-du-01-04-2026/
+Mali;ES (Titre 15);;;2026-04-01;18088.21;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-du-mali-du-01-04-2026/
+Mali;ES (Titre 16);;;2026-04-01;18088.21;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-du-mali-du-01-04-2026/
+Mali;ES (Titre 17);;;2026-04-01;18088.21;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-du-mali-du-01-04-2026/
+Mali;ES (Titre 18);;;2026-04-01;18088.21;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-du-mali-du-01-04-2026/
+Mali;ES (Titre 19);;;2026-04-01;18088.21;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-du-mali-du-01-04-2026/
+Mali;ES (Titre 20);;;2026-04-01;18088.21;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-du-mali-du-01-04-2026/
+Mali;ES (Titre 21);;;2026-04-01;18088.21;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-du-mali-du-01-04-2026/
+Sénégal;ES (Titre 1);BAT;;2026-03-09;108244.6;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-du-senegal-du-09-03-2026/
+Sénégal;ES (Titre 2);OAT;;2026-03-09;108244.6;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-du-senegal-du-09-03-2026/
+Sénégal;ES (Titre 3);OAT;;2026-03-09;108244.6;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-du-senegal-du-09-03-2026/
+Sénégal;ES (Titre 4);OAT;;2026-03-09;108244.6;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-du-senegal-du-09-03-2026/
+Sénégal;ES (Titre 5);OAT;;2026-03-09;108244.6;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-du-senegal-du-09-03-2026/
+Sénégal;ES (Titre 6);;;2026-03-09;108244.6;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-du-senegal-du-09-03-2026/
+Sénégal;ES (Titre 7);;;2026-03-09;108244.6;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-du-senegal-du-09-03-2026/
+Sénégal;ES (Titre 8);;;2026-03-09;108244.6;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-du-senegal-du-09-03-2026/
+Sénégal;ES (Titre 9);;;2026-03-09;108244.6;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-du-senegal-du-09-03-2026/
+Sénégal;ES (Titre 10);;;2026-03-09;108244.6;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-du-senegal-du-09-03-2026/
+Sénégal;ES (Titre 11);;;2026-03-09;108244.6;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-du-senegal-du-09-03-2026/
+Sénégal;ES (Titre 12);;;2026-03-09;108244.6;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-du-senegal-du-09-03-2026/
+Sénégal;ES (Titre 13);;;2026-03-09;108244.6;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-du-senegal-du-09-03-2026/
+Sénégal;ES (Titre 14);;;2026-03-09;108244.6;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-du-senegal-du-09-03-2026/
+Sénégal;ES (Titre 15);;;2026-03-09;108244.6;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-du-senegal-du-09-03-2026/
+Sénégal;ES (Titre 16);;;2026-03-09;108244.6;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-du-senegal-du-09-03-2026/
+Sénégal;ES (Titre 17);;;2026-03-09;108244.6;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-du-senegal-du-09-03-2026/
+Sénégal;ES (Titre 18);;;2026-03-09;108244.6;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-du-senegal-du-09-03-2026/
+Sénégal;ES (Titre 19);;;2026-03-09;108244.6;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-du-senegal-du-09-03-2026/
+Sénégal;ES (Titre 20);;;2026-03-09;108244.6;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-du-senegal-du-09-03-2026/
+Sénégal;ES (Titre 21);;;2026-03-09;108244.6;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-du-senegal-du-09-03-2026/
+Sénégal;ES (Titre 1);BAT;;2026-02-27;38910.94;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-du-senegal-du-27-02-2026/
+Sénégal;ES (Titre 2);OAT;;2026-02-27;38910.94;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-du-senegal-du-27-02-2026/
+Sénégal;ES (Titre 3);OAT;;2026-02-27;38910.94;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-du-senegal-du-27-02-2026/
+Sénégal;ES (Titre 4);BAT;;2026-02-27;38910.94;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-du-senegal-du-27-02-2026/
+Sénégal;ES (Titre 5);;;2026-02-27;38910.94;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-du-senegal-du-27-02-2026/
+Sénégal;ES (Titre 6);;;2026-02-27;38910.94;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-du-senegal-du-27-02-2026/
+Sénégal;ES (Titre 7);;;2026-02-27;38910.94;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-du-senegal-du-27-02-2026/
+Sénégal;ES (Titre 8);;;2026-02-27;38910.94;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-du-senegal-du-27-02-2026/
+Sénégal;ES (Titre 9);;;2026-02-27;38910.94;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-du-senegal-du-27-02-2026/
+Sénégal;ES (Titre 10);;;2026-02-27;38910.94;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-du-senegal-du-27-02-2026/
+Sénégal;ES (Titre 11);;;2026-02-27;38910.94;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-du-senegal-du-27-02-2026/
+Sénégal;ES (Titre 12);;;2026-02-27;38910.94;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-du-senegal-du-27-02-2026/
+Sénégal;ES (Titre 13);;;2026-02-27;38910.94;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-du-senegal-du-27-02-2026/
+Sénégal;ES (Titre 14);;;2026-02-27;38910.94;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-du-senegal-du-27-02-2026/
+Sénégal;ES (Titre 15);;;2026-02-27;38910.94;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-du-senegal-du-27-02-2026/
+Sénégal;ES (Titre 16);;;2026-02-27;38910.94;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-du-senegal-du-27-02-2026/
+Sénégal;ES (Titre 17);;;2026-02-27;38910.94;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-du-senegal-du-27-02-2026/
+Sénégal;ES (Titre 18);;;2026-02-27;38910.94;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-du-senegal-du-27-02-2026/
+Sénégal;ES (Titre 19);;;2026-02-27;38910.94;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-du-senegal-du-27-02-2026/
+Sénégal;ES (Titre 20);;;2026-02-27;38910.94;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-du-senegal-du-27-02-2026/
+Sénégal;ES (Titre 21);;;2026-02-27;38910.94;réalisée;https://umoatitres.org/emission/emission-et-rachat-de-bons-et-dobligations-du-tresor-du-senegal-du-27-02-2026/
+Niger;ES (Titre 1);OAT;;2026-02-05;34174.12;réalisée;https://umoatitres.org/emission/rachat-et-emission-de-bons-et-dobligations-du-tresor-du-niger-05-02-2026/
+Niger;ES (Titre 2);OAT;;2026-02-05;34174.12;réalisée;https://umoatitres.org/emission/rachat-et-emission-de-bons-et-dobligations-du-tresor-du-niger-05-02-2026/
+Niger;ES (Titre 3);BAT;;2026-02-05;34174.12;réalisée;https://umoatitres.org/emission/rachat-et-emission-de-bons-et-dobligations-du-tresor-du-niger-05-02-2026/
+Niger;ES (Titre 4);OAT;;2026-02-05;34174.12;réalisée;https://umoatitres.org/emission/rachat-et-emission-de-bons-et-dobligations-du-tresor-du-niger-05-02-2026/
+Niger;ES (Titre 5);BAT;;2026-02-05;34174.12;réalisée;https://umoatitres.org/emission/rachat-et-emission-de-bons-et-dobligations-du-tresor-du-niger-05-02-2026/
+Niger;ES (Titre 6);BAT;;2026-02-05;34174.12;réalisée;https://umoatitres.org/emission/rachat-et-emission-de-bons-et-dobligations-du-tresor-du-niger-05-02-2026/
+Niger;ES (Titre 7);BAT;;2026-02-05;34174.12;réalisée;https://umoatitres.org/emission/rachat-et-emission-de-bons-et-dobligations-du-tresor-du-niger-05-02-2026/
+Niger;ES (Titre 8);;;2026-02-05;34174.12;réalisée;https://umoatitres.org/emission/rachat-et-emission-de-bons-et-dobligations-du-tresor-du-niger-05-02-2026/
+Niger;ES (Titre 9);;;2026-02-05;34174.12;réalisée;https://umoatitres.org/emission/rachat-et-emission-de-bons-et-dobligations-du-tresor-du-niger-05-02-2026/
+Niger;ES (Titre 10);;;2026-02-05;34174.12;réalisée;https://umoatitres.org/emission/rachat-et-emission-de-bons-et-dobligations-du-tresor-du-niger-05-02-2026/
+Niger;ES (Titre 11);;;2026-02-05;34174.12;réalisée;https://umoatitres.org/emission/rachat-et-emission-de-bons-et-dobligations-du-tresor-du-niger-05-02-2026/
+Niger;ES (Titre 12);;;2026-02-05;34174.12;réalisée;https://umoatitres.org/emission/rachat-et-emission-de-bons-et-dobligations-du-tresor-du-niger-05-02-2026/
+Niger;ES (Titre 13);;;2026-02-05;34174.12;réalisée;https://umoatitres.org/emission/rachat-et-emission-de-bons-et-dobligations-du-tresor-du-niger-05-02-2026/
+Niger;ES (Titre 14);;;2026-02-05;34174.12;réalisée;https://umoatitres.org/emission/rachat-et-emission-de-bons-et-dobligations-du-tresor-du-niger-05-02-2026/
+Niger;ES (Titre 15);;;2026-02-05;34174.12;réalisée;https://umoatitres.org/emission/rachat-et-emission-de-bons-et-dobligations-du-tresor-du-niger-05-02-2026/
+Niger;ES (Titre 16);;;2026-02-05;34174.12;réalisée;https://umoatitres.org/emission/rachat-et-emission-de-bons-et-dobligations-du-tresor-du-niger-05-02-2026/
+Niger;ES (Titre 17);;;2026-02-05;34174.12;réalisée;https://umoatitres.org/emission/rachat-et-emission-de-bons-et-dobligations-du-tresor-du-niger-05-02-2026/
+Niger;ES (Titre 18);;;2026-02-05;34174.12;réalisée;https://umoatitres.org/emission/rachat-et-emission-de-bons-et-dobligations-du-tresor-du-niger-05-02-2026/
+Niger;ES (Titre 19);;;2026-02-05;34174.12;réalisée;https://umoatitres.org/emission/rachat-et-emission-de-bons-et-dobligations-du-tresor-du-niger-05-02-2026/
+Niger;ES (Titre 20);;;2026-02-05;34174.12;réalisée;https://umoatitres.org/emission/rachat-et-emission-de-bons-et-dobligations-du-tresor-du-niger-05-02-2026/
+Niger;ES (Titre 21);;;2026-02-05;34174.12;réalisée;https://umoatitres.org/emission/rachat-et-emission-de-bons-et-dobligations-du-tresor-du-niger-05-02-2026/
+Côte d'Ivoire;ES (Titre 1);OAT;;2026-02-05;133355.46;réalisée;https://umoatitres.org/emission/rachat-et-emission-de-bons-et-dobligations-du-tresor-de-cote-divoire-05-02-2026/
+Côte d'Ivoire;ES (Titre 2);OAT;;2026-02-05;133355.46;réalisée;https://umoatitres.org/emission/rachat-et-emission-de-bons-et-dobligations-du-tresor-de-cote-divoire-05-02-2026/
+Côte d'Ivoire;ES (Titre 3);OAT;;2026-02-05;133355.46;réalisée;https://umoatitres.org/emission/rachat-et-emission-de-bons-et-dobligations-du-tresor-de-cote-divoire-05-02-2026/
+Côte d'Ivoire;ES (Titre 4);OAT;;2026-02-05;133355.46;réalisée;https://umoatitres.org/emission/rachat-et-emission-de-bons-et-dobligations-du-tresor-de-cote-divoire-05-02-2026/
+Côte d'Ivoire;ES (Titre 5);OAT;;2026-02-05;133355.46;réalisée;https://umoatitres.org/emission/rachat-et-emission-de-bons-et-dobligations-du-tresor-de-cote-divoire-05-02-2026/
+Côte d'Ivoire;ES (Titre 6);OAT;;2026-02-05;133355.46;réalisée;https://umoatitres.org/emission/rachat-et-emission-de-bons-et-dobligations-du-tresor-de-cote-divoire-05-02-2026/
+Côte d'Ivoire;ES (Titre 7);OAT;;2026-02-05;133355.46;réalisée;https://umoatitres.org/emission/rachat-et-emission-de-bons-et-dobligations-du-tresor-de-cote-divoire-05-02-2026/
+Côte d'Ivoire;ES (Titre 8);OAT;;2026-02-05;133355.46;réalisée;https://umoatitres.org/emission/rachat-et-emission-de-bons-et-dobligations-du-tresor-de-cote-divoire-05-02-2026/
+Côte d'Ivoire;ES (Titre 9);BAT;;2026-02-05;133355.46;réalisée;https://umoatitres.org/emission/rachat-et-emission-de-bons-et-dobligations-du-tresor-de-cote-divoire-05-02-2026/
+Côte d'Ivoire;ES (Titre 10);BAT;;2026-02-05;133355.46;réalisée;https://umoatitres.org/emission/rachat-et-emission-de-bons-et-dobligations-du-tresor-de-cote-divoire-05-02-2026/
+Côte d'Ivoire;ES (Titre 11);BAT;;2026-02-05;133355.46;réalisée;https://umoatitres.org/emission/rachat-et-emission-de-bons-et-dobligations-du-tresor-de-cote-divoire-05-02-2026/
+Côte d'Ivoire;ES (Titre 12);BAT;;2026-02-05;133355.46;réalisée;https://umoatitres.org/emission/rachat-et-emission-de-bons-et-dobligations-du-tresor-de-cote-divoire-05-02-2026/
+Côte d'Ivoire;ES (Titre 13);BAT;;2026-02-05;133355.46;réalisée;https://umoatitres.org/emission/rachat-et-emission-de-bons-et-dobligations-du-tresor-de-cote-divoire-05-02-2026/
+Côte d'Ivoire;ES (Titre 14);BAT;;2026-02-05;133355.46;réalisée;https://umoatitres.org/emission/rachat-et-emission-de-bons-et-dobligations-du-tresor-de-cote-divoire-05-02-2026/
+Côte d'Ivoire;ES (Titre 15);BAT;;2026-02-05;133355.46;réalisée;https://umoatitres.org/emission/rachat-et-emission-de-bons-et-dobligations-du-tresor-de-cote-divoire-05-02-2026/
+Côte d'Ivoire;ES (Titre 16);;;2026-02-05;133355.46;réalisée;https://umoatitres.org/emission/rachat-et-emission-de-bons-et-dobligations-du-tresor-de-cote-divoire-05-02-2026/
+Côte d'Ivoire;ES (Titre 17);;;2026-02-05;133355.46;réalisée;https://umoatitres.org/emission/rachat-et-emission-de-bons-et-dobligations-du-tresor-de-cote-divoire-05-02-2026/
+Côte d'Ivoire;ES (Titre 18);;;2026-02-05;133355.46;réalisée;https://umoatitres.org/emission/rachat-et-emission-de-bons-et-dobligations-du-tresor-de-cote-divoire-05-02-2026/
+Côte d'Ivoire;ES (Titre 19);;;2026-02-05;133355.46;réalisée;https://umoatitres.org/emission/rachat-et-emission-de-bons-et-dobligations-du-tresor-de-cote-divoire-05-02-2026/
+Côte d'Ivoire;ES (Titre 20);;;2026-02-05;133355.46;réalisée;https://umoatitres.org/emission/rachat-et-emission-de-bons-et-dobligations-du-tresor-de-cote-divoire-05-02-2026/
+Côte d'Ivoire;ES (Titre 21);;;2026-02-05;133355.46;réalisée;https://umoatitres.org/emission/rachat-et-emission-de-bons-et-dobligations-du-tresor-de-cote-divoire-05-02-2026/
+Niger;ES (Titre 1);OAT;;2026-01-30;48810;réalisée;https://umoatitres.org/emission/rachat-et-emission-de-bons-et-dobligations-du-tresor-du-niger-du-30-01-2026/
+Niger;ES (Titre 2);OAT;;2026-01-30;48810;réalisée;https://umoatitres.org/emission/rachat-et-emission-de-bons-et-dobligations-du-tresor-du-niger-du-30-01-2026/
+Niger;ES (Titre 3);OAT;;2026-01-30;48810;réalisée;https://umoatitres.org/emission/rachat-et-emission-de-bons-et-dobligations-du-tresor-du-niger-du-30-01-2026/
+Niger;ES (Titre 4);OAT;;2026-01-30;48810;réalisée;https://umoatitres.org/emission/rachat-et-emission-de-bons-et-dobligations-du-tresor-du-niger-du-30-01-2026/
+Niger;ES (Titre 5);OAT;;2026-01-30;48810;réalisée;https://umoatitres.org/emission/rachat-et-emission-de-bons-et-dobligations-du-tresor-du-niger-du-30-01-2026/
+Niger;ES (Titre 6);OAT;;2026-01-30;48810;réalisée;https://umoatitres.org/emission/rachat-et-emission-de-bons-et-dobligations-du-tresor-du-niger-du-30-01-2026/
+Niger;ES (Titre 7);OAT;;2026-01-30;48810;réalisée;https://umoatitres.org/emission/rachat-et-emission-de-bons-et-dobligations-du-tresor-du-niger-du-30-01-2026/
+Niger;ES (Titre 8);BAT;;2026-01-30;48810;réalisée;https://umoatitres.org/emission/rachat-et-emission-de-bons-et-dobligations-du-tresor-du-niger-du-30-01-2026/
+Niger;ES (Titre 9);BAT;;2026-01-30;48810;réalisée;https://umoatitres.org/emission/rachat-et-emission-de-bons-et-dobligations-du-tresor-du-niger-du-30-01-2026/
+Niger;ES (Titre 10);BAT;;2026-01-30;48810;réalisée;https://umoatitres.org/emission/rachat-et-emission-de-bons-et-dobligations-du-tresor-du-niger-du-30-01-2026/
+Niger;ES (Titre 11);;;2026-01-30;48810;réalisée;https://umoatitres.org/emission/rachat-et-emission-de-bons-et-dobligations-du-tresor-du-niger-du-30-01-2026/
+Niger;ES (Titre 12);;;2026-01-30;48810;réalisée;https://umoatitres.org/emission/rachat-et-emission-de-bons-et-dobligations-du-tresor-du-niger-du-30-01-2026/
+Niger;ES (Titre 13);;;2026-01-30;48810;réalisée;https://umoatitres.org/emission/rachat-et-emission-de-bons-et-dobligations-du-tresor-du-niger-du-30-01-2026/
+Niger;ES (Titre 14);;;2026-01-30;48810;réalisée;https://umoatitres.org/emission/rachat-et-emission-de-bons-et-dobligations-du-tresor-du-niger-du-30-01-2026/
+Niger;ES (Titre 15);;;2026-01-30;48810;réalisée;https://umoatitres.org/emission/rachat-et-emission-de-bons-et-dobligations-du-tresor-du-niger-du-30-01-2026/
+Niger;ES (Titre 16);;;2026-01-30;48810;réalisée;https://umoatitres.org/emission/rachat-et-emission-de-bons-et-dobligations-du-tresor-du-niger-du-30-01-2026/
+Niger;ES (Titre 17);;;2026-01-30;48810;réalisée;https://umoatitres.org/emission/rachat-et-emission-de-bons-et-dobligations-du-tresor-du-niger-du-30-01-2026/
+Niger;ES (Titre 18);;;2026-01-30;48810;réalisée;https://umoatitres.org/emission/rachat-et-emission-de-bons-et-dobligations-du-tresor-du-niger-du-30-01-2026/
+Niger;ES (Titre 19);;;2026-01-30;48810;réalisée;https://umoatitres.org/emission/rachat-et-emission-de-bons-et-dobligations-du-tresor-du-niger-du-30-01-2026/
+Niger;ES (Titre 20);;;2026-01-30;48810;réalisée;https://umoatitres.org/emission/rachat-et-emission-de-bons-et-dobligations-du-tresor-du-niger-du-30-01-2026/
+Niger;ES (Titre 21);;;2026-01-30;48810;réalisée;https://umoatitres.org/emission/rachat-et-emission-de-bons-et-dobligations-du-tresor-du-niger-du-30-01-2026/
+Côte d'Ivoire;ES (Titre 1);OAT;;2026-01-29;167673;réalisée;https://umoatitres.org/emission/rachat-et-emission-de-bons-et-dobligations-du-tresor-du-29-01-2026/
+Côte d'Ivoire;ES (Titre 2);OAT;;2026-01-29;167673;réalisée;https://umoatitres.org/emission/rachat-et-emission-de-bons-et-dobligations-du-tresor-du-29-01-2026/
+Côte d'Ivoire;ES (Titre 3);OAT;;2026-01-29;167673;réalisée;https://umoatitres.org/emission/rachat-et-emission-de-bons-et-dobligations-du-tresor-du-29-01-2026/
+Côte d'Ivoire;ES (Titre 4);OAT;;2026-01-29;167673;réalisée;https://umoatitres.org/emission/rachat-et-emission-de-bons-et-dobligations-du-tresor-du-29-01-2026/
+Côte d'Ivoire;ES (Titre 5);OAT;;2026-01-29;167673;réalisée;https://umoatitres.org/emission/rachat-et-emission-de-bons-et-dobligations-du-tresor-du-29-01-2026/
+Côte d'Ivoire;ES (Titre 6);OAT;;2026-01-29;167673;réalisée;https://umoatitres.org/emission/rachat-et-emission-de-bons-et-dobligations-du-tresor-du-29-01-2026/
+Côte d'Ivoire;ES (Titre 7);OAT;;2026-01-29;167673;réalisée;https://umoatitres.org/emission/rachat-et-emission-de-bons-et-dobligations-du-tresor-du-29-01-2026/
+Côte d'Ivoire;ES (Titre 8);OAT;;2026-01-29;167673;réalisée;https://umoatitres.org/emission/rachat-et-emission-de-bons-et-dobligations-du-tresor-du-29-01-2026/
+Côte d'Ivoire;ES (Titre 9);OAT;;2026-01-29;167673;réalisée;https://umoatitres.org/emission/rachat-et-emission-de-bons-et-dobligations-du-tresor-du-29-01-2026/
+Côte d'Ivoire;ES (Titre 10);OAT;;2026-01-29;167673;réalisée;https://umoatitres.org/emission/rachat-et-emission-de-bons-et-dobligations-du-tresor-du-29-01-2026/
+Côte d'Ivoire;ES (Titre 11);OAT;;2026-01-29;167673;réalisée;https://umoatitres.org/emission/rachat-et-emission-de-bons-et-dobligations-du-tresor-du-29-01-2026/
+Côte d'Ivoire;ES (Titre 12);OAT;;2026-01-29;167673;réalisée;https://umoatitres.org/emission/rachat-et-emission-de-bons-et-dobligations-du-tresor-du-29-01-2026/
+Côte d'Ivoire;ES (Titre 13);BAT;;2026-01-29;167673;réalisée;https://umoatitres.org/emission/rachat-et-emission-de-bons-et-dobligations-du-tresor-du-29-01-2026/
+Côte d'Ivoire;ES (Titre 14);BAT;;2026-01-29;167673;réalisée;https://umoatitres.org/emission/rachat-et-emission-de-bons-et-dobligations-du-tresor-du-29-01-2026/
+Côte d'Ivoire;ES (Titre 15);BAT;;2026-01-29;167673;réalisée;https://umoatitres.org/emission/rachat-et-emission-de-bons-et-dobligations-du-tresor-du-29-01-2026/
+Côte d'Ivoire;ES (Titre 16);;;2026-01-29;167673;réalisée;https://umoatitres.org/emission/rachat-et-emission-de-bons-et-dobligations-du-tresor-du-29-01-2026/
+Côte d'Ivoire;ES (Titre 17);;;2026-01-29;167673;réalisée;https://umoatitres.org/emission/rachat-et-emission-de-bons-et-dobligations-du-tresor-du-29-01-2026/
+Côte d'Ivoire;ES (Titre 18);;;2026-01-29;167673;réalisée;https://umoatitres.org/emission/rachat-et-emission-de-bons-et-dobligations-du-tresor-du-29-01-2026/
+Côte d'Ivoire;ES (Titre 19);;;2026-01-29;167673;réalisée;https://umoatitres.org/emission/rachat-et-emission-de-bons-et-dobligations-du-tresor-du-29-01-2026/
+Côte d'Ivoire;ES (Titre 20);;;2026-01-29;167673;réalisée;https://umoatitres.org/emission/rachat-et-emission-de-bons-et-dobligations-du-tresor-du-29-01-2026/
+Côte d'Ivoire;ES (Titre 21);;;2026-01-29;167673;réalisée;https://umoatitres.org/emission/rachat-et-emission-de-bons-et-dobligations-du-tresor-du-29-01-2026/
